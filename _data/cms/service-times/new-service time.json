@@ -1,0 +1,11 @@
+{
+  "_schema": "default",
+  "name": "Sunday Sanctuary at St Cuthbert's",
+  "day": "Sunday",
+  "start_time": "6:30 pm",
+  "end_time": "",
+  "description": "A beautiful simple service of Holy Communion with music and time for reflection. ",
+  "group": "sunday",
+  "order": 1,
+  "active": true
+}
