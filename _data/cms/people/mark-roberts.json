@@ -1,10 +1,12 @@
 {
-  "_id": "mark-roberts",
-  "bio": [],
-  "email": null,
-  "group": "staff",
+  "_schema": "default",
   "name": "Mark Roberts",
+  "role": "Churchwarden",
+  "group": "staff",
+  "email": null,
   "order": 5,
-  "photoUrl": null,
-  "role": "Churchwarden"
+  "bio": [
+    "Mark and his family have lived in West Hampstead since 2010. You’ll see them walking Barley the dog around Fortune Green, or heading up to Hampstead Heath for a walk, a swim, or an ice cream. As one of the churchwardens, he is part of the team that looks after the practical side of Emmanuel’s life and supports the clergy in their ministry."
+  ],
+  "photoUrl": "/assets/uploads/mark-crop-pic.jpeg"
 }
