@@ -3,7 +3,8 @@
   "title": "Pilates with Mark  ",
   "schedule": {
     "_type": "weekly",
-    "weekday": "Wednesday"
+    "weekday": "Wednesday",
+    "starts_from": ""
   },
   "start_time": "10:00 am",
   "end_time": "11:00 am",

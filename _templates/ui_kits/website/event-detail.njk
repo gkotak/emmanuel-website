@@ -77,9 +77,9 @@ permalink: /ui_kits/website/event-{{ ev.slug }}.html
       </div>
 
       {% set currentIndex = 0 %}
-      {% for e in events %}{% if e.slug == ev.slug %}{% set currentIndex = loop.index0 %}{% endif %}{% endfor %}
-      {% set newerEv = events[currentIndex - 1] if currentIndex > 0 else null %}
-      {% set olderEv = events[currentIndex + 1] if currentIndex < (events | length - 1) else null %}
+      {% for e in eventsByDate %}{% if e.slug == ev.slug %}{% set currentIndex = loop.index0 %}{% endif %}{% endfor %}
+      {% set newerEv = eventsByDate[currentIndex - 1] if currentIndex > 0 else null %}
+      {% set olderEv = eventsByDate[currentIndex + 1] if currentIndex < (eventsByDate | length - 1) else null %}
 
       <div class="ed-pager">
         {% if newerEv %}

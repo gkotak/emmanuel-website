@@ -3,7 +3,8 @@
   "title": "Little Emmanuel Stay & Play ",
   "schedule": {
     "_type": "weekly",
-    "weekday": "Thursday"
+    "weekday": "Thursday",
+    "starts_from": ""
   },
   "start_time": "9:30 am",
   "end_time": "11:00 am",

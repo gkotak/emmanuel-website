@@ -90,7 +90,7 @@ module.exports = function (eleventyConfig) {
     return readJsonDir('room-rates').sort((a, b) => (a.order || 0) - (b.order || 0))
   })
 
-  eleventyConfig.addGlobalData('events', () => {
+  const loadEventsByDate = () => {
     // An event's URL comes from its filename, which CloudCannon guarantees is
     // unique: creating a record names the file after the title, and duplicating
     // one appends "-copy". Deriving the URL from a stored field instead meant a
@@ -115,6 +115,17 @@ module.exports = function (eleventyConfig) {
       return Number.isNaN(ms) ? -Infinity : ms
     }
     return events.sort((a, b) => when(b) - when(a))
+  }
+
+  // Newest first, strictly by date. Used where order must follow the calendar,
+  // such as the Newer/Older links on each event page.
+  eleventyConfig.addGlobalData('eventsByDate', loadEventsByDate)
+
+  // Featured events first (newest first among them), then the rest newest
+  // first. This is the order on the events page and the home page.
+  eleventyConfig.addGlobalData('events', () => {
+    const byDate = loadEventsByDate()
+    return [...byDate.filter((e) => e.featured), ...byDate.filter((e) => !e.featured)]
   })
 
   eleventyConfig.addGlobalData('otherEvents', () => {

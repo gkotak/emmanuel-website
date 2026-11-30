@@ -3,7 +3,8 @@
   "title": "Perform ",
   "schedule": {
     "_type": "weekly",
-    "weekday": "Monday"
+    "weekday": "Monday",
+    "starts_from": ""
   },
   "start_time": "3:30 pm",
   "end_time": "6:00 pm",

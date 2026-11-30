@@ -3,7 +3,8 @@
   "title": "Spencer Stage School ",
   "schedule": {
     "_type": "weekly",
-    "weekday": "Tuesday"
+    "weekday": "Tuesday",
+    "starts_from": ""
   },
   "start_time": "4:00 pm",
   "end_time": "6:45 pm",

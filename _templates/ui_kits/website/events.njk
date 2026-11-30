@@ -19,14 +19,16 @@ permalink: /ui_kits/website/events.html
   .ev-date { font-family:var(--font-editorial); font-style:italic; font-size:20px; color:var(--brown); margin:0 0 22px; }
   .ev-feature p { font-family:var(--font-sans); font-size:17px; line-height:1.6; color:var(--ink-soft); margin:0 0 16px; }
   .ev-feature .acts { display:flex; gap:14px; flex-wrap:wrap; margin-top:auto; padding-top:24px; }
-  .ev-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:40px; }
+  .ev-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; }
   .ev-card { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); text-decoration:none; transition:box-shadow var(--dur, 0.25s) var(--ease), transform var(--dur, 0.25s) var(--ease); }
   .ev-card:hover { box-shadow:0 16px 38px rgba(31,42,68,0.14); transform:translateY(-3px); }
-  .ev-card .thumb { aspect-ratio:16/11; background:var(--navy); overflow:hidden; display:flex; align-items:center; justify-content:center; }
-  .ev-card .thumb img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; }
-  .ev-card .meta { padding:30px 32px 34px; display:flex; flex-direction:column; flex:1; }
+  /* Posters are usually A4 portrait, so the thumbnail is A4-shaped and shows
+     the whole image; anything another shape sits on the navy without cropping. */
+  .ev-card .thumb { aspect-ratio:210/297; background:var(--navy); overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .ev-card .thumb img { width:100%; height:100%; object-fit:contain; display:block; }
+  .ev-card .meta { padding:24px 24px 28px; display:flex; flex-direction:column; flex:1; }
   .ev-card .kicker { font-family:var(--font-sans); font-size:11px; font-weight:var(--fw-bold); letter-spacing:0.18em; text-transform:uppercase; color:var(--brown); margin-bottom:12px; }
-  .ev-card h3 { font-family:var(--font-display); font-size:27px; font-weight:var(--fw-semibold); color:var(--navy); letter-spacing:-0.01em; line-height:1.12; margin:0 0 10px; }
+  .ev-card h3 { font-family:var(--font-display); font-size:24px; font-weight:var(--fw-semibold); color:var(--navy); letter-spacing:-0.01em; line-height:1.12; margin:0 0 10px; }
   .ev-card .d { font-family:var(--font-editorial); font-style:italic; font-size:16px; color:var(--brown); margin:0 0 14px; }
   .ev-card p { font-family:var(--font-sans); font-size:14.5px; line-height:1.55; color:var(--ink-soft); margin:0 0 18px; }
   .ev-card .more { margin-top:auto; font-family:var(--font-sans); font-size:12px; font-weight:var(--fw-bold); letter-spacing:0.12em; text-transform:uppercase; color:var(--brown); }
@@ -34,6 +36,10 @@ permalink: /ui_kits/website/events.html
   .ev-calbar .t { font-family:var(--font-display); font-size:25px; font-weight:var(--fw-semibold); color:var(--navy); line-height:1.25; }
   .ev-calbar .t span { font-family:var(--font-editorial); font-style:italic; color:var(--brown); }
   .ev-calbar p { font-family:var(--font-sans); font-size:15px; color:var(--muted); margin:7px 0 0; }
+
+  @media (max-width: 1000px) {
+    .ev-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+  }
 
   @media (max-width: 768px) {
     /* Featured event: stack poster above body */
@@ -79,7 +85,7 @@ permalink: /ui_kits/website/events.html
         <a href="/ui_kits/website/calendar.html" class="em-btn em-btn--primary">Open the monthly calendar →</a>
       </div>
 
-      {# events are sorted newest first, so the first one is the headline #}
+      {# events are sorted featured first, then newest first, so the first one is the headline #}
       {% set featuredEvent = events[0] if events and events.length else null %}
 
       {% if featuredEvent %}
@@ -91,7 +97,7 @@ permalink: /ui_kits/website/events.html
           {% if posterImg %}<img src="{{ posterImg }}" alt="{{ featuredEvent.title }}" />{% endif %}
         </div>
         <div class="body">
-          <span class="ev-tag">Latest</span>
+          <span class="ev-tag">{{ 'Featured' if featuredEvent.featured else 'Latest' }}</span>
           <h2>{{ featuredEvent.title }}</h2>
           <div class="ev-date">{{ featuredEvent.display_date if featuredEvent.display_date else (featuredEvent.date | eventDate) }}</div>
           <p>{{ featuredEvent.deck }}</p>

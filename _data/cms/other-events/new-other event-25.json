@@ -3,7 +3,8 @@
   "title": "NA Group ",
   "schedule": {
     "_type": "weekly",
-    "weekday": "Saturday"
+    "weekday": "Saturday",
+    "starts_from": ""
   },
   "start_time": "12:30 pm",
   "end_time": "2:30 pm",

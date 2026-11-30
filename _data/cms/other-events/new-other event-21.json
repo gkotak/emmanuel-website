@@ -3,7 +3,8 @@
   "title": "Common Ground Youth Group ",
   "schedule": {
     "_type": "weekly",
-    "weekday": "Thursday"
+    "weekday": "Thursday",
+    "starts_from": ""
   },
   "start_time": "6:00 pm",
   "end_time": "7:30 pm",

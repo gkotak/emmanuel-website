@@ -3,7 +3,8 @@
   "title": "West Hampstead Community Choir ",
   "schedule": {
     "_type": "weekly",
-    "weekday": "Tuesday"
+    "weekday": "Tuesday",
+    "starts_from": ""
   },
   "start_time": "7:00 pm",
   "end_time": "8:30 pm",

@@ -3,7 +3,8 @@
   "title": "Community Coffee Hour ",
   "schedule": {
     "_type": "weekly",
-    "weekday": "Wednesday"
+    "weekday": "Wednesday",
+    "starts_from": ""
   },
   "start_time": "1:00 pm",
   "end_time": "2:00 pm",
