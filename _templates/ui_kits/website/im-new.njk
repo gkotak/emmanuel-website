@@ -1,82 +1,87 @@
 ---
 permalink: /ui_kits/website/im-new.html
 title: Come as you are.
-subtitle: >-
-    Whether you've been going to Anglican churches all your life or this is the
-    first time you'll step inside, we hope you'll find a warm welcome.
+subtitle: Whether you've been going to Anglican churches all your life or this
+    is the first time you'll step inside, we hope you'll find a warm welcome.
 intro_content: >-
-    We hope you will find a warm welcome when you first attend Emmanuel
-    — whether in the week or on Sundays. Please do introduce yourself to
-    one of the welcomers or clergy; we'll be happy to tell you more
-    about our congregation and community life.
+    We hope you will find a warm welcome when you first attend Emmanuel —
+    whether in the week or on Sundays. Please do introduce yourself to one of
+    the welcomers or clergy; we'll be happy to tell you more about our
+    congregation and community life.
 
 
-    Whilst we are proud of our Anglican identity, we are a very
-    international community, with a number of different Christian
-    denominations represented in our congregation.
+    We are proudly Anglican, part of the Church of England, but all are welcome
+    to our services and we are proudly international. Many members of our
+    congregation come from different backgrounds and different Christian
+    denominations. What unites us is our faith in ‘Emmanuel’, which means ‘God
+    with us’. We believe we encounter God with us most profoundly through the
+    Eucharist, in which Jesus draws near to us through the bread and wine.
+    Although we offer different styles of service, the Eucharist is at the
+    centre of all our worship.
 
 
-    To help each of us find a place in worship, we have a number of
-    services of Holy Communion during the week and on Sundays. Don't
-    hesitate to contact a member of the clergy if you'd like to learn
-    more. Even better, just come and visit!
+    We want everyone to find a home in worship here. We have a number of
+    different services on Sundays and throughout the week which feel quite
+    different – from quiet and contemplative ‘Said’ Eucharists, to a joyfully
+    noisy children’s Eucharist – so we hope you will find ‘your place’. Don't
+    hesitate to contact a member of the clergy if you'd like to learn more. Even
+    better, just come and visit!
 
 
-    At our main Parish Mass you can expect a robed choir, acolytes and
-    incense, with a team of servers who reflect the diversity of our
-    congregation. Our said Eucharists are more simple, and Joyful Noise
-    is more noisy! The thread that ties them together is
-    Eucharistic-centred worship.
+    At our main Parish Mass, which takes place at 10:30am each Sunday,you can
+    expect a robed choir, acolytes and incense, with a team of servers who
+    reflect the diversity of our congregation.
 
 
-    We are working hard to make Emmanuel an inclusive and welcoming
-    space. The Church is accessible to wheelchair and mobility scooter
-    users via the Bell Porch entrance. Disabled toilets are located at
-    the back of the church. The Church has a hearing aid loop installed.
+    At our main Parish Mass, which takes place at 10:30am each Sunday, you can
+    expect to:
 
 
-    The vicar aims to meet new members of the congregation for a 1-1
-    meeting within six months of their arrival. Please contact her if
-    you'd like to arrange a meeting.
+    \- Hear uplifting choral music and a thoughtful sermon
+
+
+    \- Smell the beautiful scent of incense
+
+
+    \- Meet a diverse community of people seeking to explore and live out their
+    faith
+
+
+    We are always working hard to make Emmanuel an inclusive and welcoming
+    space. The Church is accessible to wheelchair and mobility scooter users via
+    the Bell Porch entrance. Disabled toilets are located at the back of the
+    church. The Church has a hearing aid loop installed. Rev’d Catriona, our
+    vicar, aims to meet new members of the congregation for a 1-1 meeting within
+    six months of their arrival. Please contact her if you'd like to arrange a
+    meeting.
 callout:
-    -
-        heading: Still have a question?
-        body: >-
-            Don't hesitate to contact a member of the clergy if you'd like to learn more.
-        primary_button:
-            -
-                label: Contact the clergy
-                href: mailto:vicar@emmanuelnw6.com
-        secondary_button:
-            -
-                label: Service times
-                href: service-times.html
+    - heading: Still have a question?
+      body: Don't hesitate to contact a member of the clergy if you'd like to learn
+          more.
+      primary_button:
+          - label: Contact the clergy
+            href: mailto:vicar@emmanuelnw6.com
+      secondary_button:
+          - label: Service times
+            href: service-times.html
 hero_image: /assets/cms/site-images/imnew-hero.jpg
 hero_image_alt: The congregation gathered for worship beneath the flags of the nations
 featured_services:
-    -
-        slug: joyful-noise-eucharist
-    -
-        slug: healing-eucharist
-    -
-        slug: joyful-noise-eucharist
+    - slug: joyful-noise-eucharist
+    - slug: healing-eucharist
+    - slug: joyful-noise-eucharist
 access_cards:
-    -
-        eyebrow: ''
-        title: Step-free access
-        body: >-
-            Both Emmanuel and St Cuthbert's are accessible for wheelchairs, with
-            bathrooms for disabled access at both buildings.
-    -
-        eyebrow: ''
-        title: Hearing loop
-        body: >-
-            Our sound system at Emmanuel is fitted with a hearing aid loop
-            throughout the church.
-    -
-        eyebrow: ''
-        title: Disabled access bathroom
-        body: Disabled toilets are located at the back of the church.
+    - eyebrow: ''
+      title: Step-free access
+      body: Both Emmanuel and St Cuthbert's are accessible for wheelchairs, with
+          bathrooms for disabled access at both buildings.
+    - eyebrow: ''
+      title: Hearing loop
+      body: Our sound system at Emmanuel is fitted with a hearing aid loop throughout
+          the church.
+    - eyebrow: ''
+      title: Disabled access bathroom
+      body: Disabled toilets are located at the back of the church.
 ---
 <!DOCTYPE html>
 <html lang="en-GB">
@@ -200,8 +205,8 @@ access_cards:
       </div>
       {% if (c.primary_button and c.primary_button.length) or (c.secondary_button and c.secondary_button.length) %}
       <div style="display:flex;gap:14px;flex-wrap:wrap">
-        {% for btn in c.primary_button %}<a href="{{ btn.href }}"{% if btn.href | isExternal %} target="_blank" rel="noopener"{% endif %} class="em-btn em-btn--tan">{{ btn.label }}</a>{% endfor %}
-        {% for btn in c.secondary_button %}<a href="{{ btn.href }}"{% if btn.href | isExternal %} target="_blank" rel="noopener"{% endif %} class="em-btn em-btn--ghost-light">{{ btn.label }}</a>{% endfor %}
+        {% for btn in c.primary_button %}<a href="{{ btn.href }}" {% if btn.href | isexternal %} target="_blank" rel="noopener"{% endif %} class="em-btn em-btn--tan">{{ btn.label }}</a>{% endfor %}
+        {% for btn in c.secondary_button %}<a href="{{ btn.href }}" {% if btn.href | isexternal %} target="_blank" rel="noopener"{% endif %} class="em-btn em-btn--ghost-light">{{ btn.label }}</a>{% endfor %}
       </div>
       {% endif %}
     </div>
