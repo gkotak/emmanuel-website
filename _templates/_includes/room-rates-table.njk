@@ -1,0 +1,23 @@
+{#
+  Room rates table for the Room Hire page. The rates themselves are edited in
+  CloudCannon's Room Rates collection (_data/cms/room-rates).
+
+  This markup lives in its own file on purpose. Inside the page file, CloudCannon
+  re-saved it as HTML whenever the page was edited, and an HTML parser does not
+  allow template loop tags between table rows, so it moved them about
+  and broke the build twice. Files in _includes are never opened by the CMS.
+#}
+<table class="em-table">
+  <thead>
+    <tr><th>Room</th><th class="num">Rate</th><th class="num">Max capacity (seated)</th></tr>
+  </thead>
+  <tbody>
+    {% for r in roomRates %}
+    <tr{% if r.featured %} class="feature"{% endif %}>
+      <td class="room">{{ r.room }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</td>
+      <td class="rate num">{{ r.rate }}</td>
+      <td class="cap num">{{ r.capacity }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

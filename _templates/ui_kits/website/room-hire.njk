@@ -96,20 +96,7 @@ callout:
         <div class="em-ornament is-leading">Our spaces</div>
         <h2>Rates for room hire</h2>
       </div>
-      <table class="em-table">
-        <thead>
-          <tr><th>Room</th><th class="num">Rate</th><th class="num">Max capacity (seated)</th></tr>
-        </thead>
-        <tbody>
-          {% for r in roomRates %}
-          <tr{% if r.featured %} class="feature"{% endif %}>
-            <td class="room">{{ r.room }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</td>
-            <td class="rate num">{{ r.rate }}</td>
-            <td class="cap num">{{ r.capacity }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+      {% include "room-rates-table.njk" %}
       <div class="rh-gallery" data-editable="array" data-prop="gallery_images">
         {% for gallery_image in gallery_images %}
         <figure class="rh-shot" data-editable="array-item">
