@@ -36,6 +36,8 @@ sunday_1030:
   cards:
     - eyebrow: Reception-Year 4 · Godly Play
       title: Children's Church
+      image: /assets/cms/site-images/childrens-church-godly-play.jpg
+      image_alt: Children placing Godly Play story figures on a green felt cloth
       body: "Throughout term time, Children's Church meets during the 10:30 Sunday
         service. Our curriculum follows the Godly Play method of Bible
         storytelling — an approach which seeks to inspire curiosity and wonder
@@ -44,6 +46,8 @@ sunday_1030:
         "
     - eyebrow: Year 5-8
       title: Youth Church
+      image: /assets/cms/site-images/youth-church-candlelit-worship.jpg
+      image_alt: Young people singing with guitar, bass and recorder in the candlelit church
       body: Youth Church typically involves some games, music and a lively exploration
         of the Gospel of the Day, or a chosen topic for the term.  Older
         children are welcome to join, but we find that by Year 8 they tend to be
@@ -51,6 +55,8 @@ sunday_1030:
         leading prayers and readings.
     - eyebrow:
       title: Forest Church
+      image: /assets/cms/site-images/forest-church-garden.jpg
+      image_alt: A flower and leaf arrangement made by the children in the church garden
       body: 'On the third Sunday of the month, Children and Youth Church join together
         and head out into the church garden - whatever the weather! - to pray,
         listen to Scripture, discover something of God in creation and respond
@@ -170,6 +176,15 @@ callout: []
   .cf-card .ages { font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brown); }
   .cf-card h3 { font-family: var(--font-display); font-size: 30px; font-weight: 600; color: var(--navy); margin: 10px 0 16px; letter-spacing: -0.01em; }
   .cf-card p { font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 16px; }
+  /* Children's & Youth Church: one card per row, photo beside the text,
+     alternating sides. A card without a photo keeps the plain look. */
+  .cf-stack { display: grid; gap: 28px; }
+  .cf-card.has-media { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); padding: 0; }
+  .cf-card.has-media .media { position: relative; min-height: 360px; background: var(--paper-warm); }
+  .cf-card.has-media .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cf-card.has-media .txt { padding: 48px 52px; align-self: center; }
+  .cf-stack .cf-card.has-media:nth-child(even) { grid-template-columns: minmax(0,7fr) minmax(0,5fr); }
+  .cf-stack .cf-card.has-media:nth-child(even) .media { order: 2; }
 
   .cf-plainintro { font-size: 18px; line-height: 1.6; color: var(--ink-soft); max-width: 800px; margin: 0; }
   .cf-room--intro .txt p { font-size: 18px; line-height: 1.7; }
@@ -220,6 +235,10 @@ callout: []
   @media (max-width: 768px) {
     .cf-intro .inner { grid-template-columns: 1fr; gap: 36px; }
     .cf-twocol { grid-template-columns: 1fr; gap: 20px; }
+    .cf-stack { gap: 20px; }
+    .cf-card.has-media, .cf-stack .cf-card.has-media:nth-child(even) { grid-template-columns: 1fr; }
+    .cf-card.has-media .media, .cf-stack .cf-card.has-media:nth-child(even) .media { order: 0; min-height: 0; aspect-ratio: 4 / 3; }
+    .cf-card.has-media .txt { padding: 28px 24px 30px; }
     .cf-steps { grid-template-columns: 1fr; gap: 16px; }
     .cf-admissions .inner { grid-template-columns: 1fr; gap: 36px; }
     .cf-schoolsection .inner { grid-template-columns: 1fr; gap: 36px; }
@@ -321,12 +340,15 @@ callout: []
         <h2 style="margin:0 0 18px;">{{ sunday_1030.heading }}</h2>
         <div class="em-ornament is-leading">{{ sunday_1030.eyebrow }}</div>
       </div>
-      <div class="cf-twocol">
+      <div class="cf-stack">
         {% for card in sunday_1030.cards %}
-        <div class="cf-card">
-          {% if card.eyebrow %}<div class="ages">{{ card.eyebrow }}</div>{% endif %}
-          {% if card.title %}<h3>{{ card.title }}</h3>{% endif %}
-          {% for para in card.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
+        <div class="cf-card{% if card.image %} has-media{% endif %}">
+          {% if card.image %}<div class="media"><img src="{{ card.image }}" alt="{{ card.image_alt }}" loading="lazy" /></div>{% endif %}
+          <div class="txt">
+            {% if card.eyebrow %}<div class="ages">{{ card.eyebrow }}</div>{% endif %}
+            {% if card.title %}<h3>{{ card.title }}</h3>{% endif %}
+            {% for para in card.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
+          </div>
         </div>
         {% endfor %}
       </div>

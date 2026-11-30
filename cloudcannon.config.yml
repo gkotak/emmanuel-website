@@ -114,6 +114,8 @@ _structures:
         value:
           eyebrow: ''
           title: New card
+          image: ''
+          image_alt: ''
           body: ''
   featured_services:
     values:
