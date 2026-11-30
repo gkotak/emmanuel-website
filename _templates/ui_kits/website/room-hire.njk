@@ -9,7 +9,7 @@ gallery_images:
     room: Rear Nave
   - image: /assets/cms/site-images/room-hire-3.jpg
     alt: Room hire at Emmanuel Church
-    room: Julian Room
+    room: Wood Room
 title: Room Hire
 subtitle: From children's parties to community meetings, meditation sessions and
   concerts — Emmanuel has a range of beautiful spaces to hire.
@@ -106,9 +106,9 @@ callout:
             <td class="room">{{ r.room }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</td>
             <td class="rate num">{{ r.rate }}</td>
             <td class="cap num">{{ r.capacity }}</td>
-          </tr>
+          
           {% endfor %}
-        </tbody>
+        </tr{% if r.featured %}</tbody>
       </table>
       <div class="rh-gallery" data-editable="array" data-prop="gallery_images">
         {% for gallery_image in gallery_images %}
