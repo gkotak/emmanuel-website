@@ -347,6 +347,11 @@ collections_config:
         type: image
         label: Poster image
         comment: Upload a poster, or paste the address of one already online.
+        options:
+          width: 2000
+          height: 2000
+          resize_style: contain
+          max_file_size: 20480
       uploadUrl:
         type: text
         hidden: true
@@ -434,6 +439,10 @@ collections_config:
         - key: date
         - key: time
 
+# Every image input resizes uploads in the browser before they reach the
+# site: anything larger than 2000 x 2000 px is scaled down to fit (shape kept,
+# never enlarged), so a 25 MB camera photo lands as a few hundred KB. Files over
+# 20 MB (max_file_size is in KB) are refused outright.
 _inputs:
   title:
     type: text
@@ -552,6 +561,10 @@ _inputs:
   intro_image:
     type: image
     options:
+      width: 2000
+      height: 2000
+      resize_style: contain
+      max_file_size: 20480
       path: assets/cms/site-images
   intro_image_alt:
     type: text
@@ -569,6 +582,10 @@ _inputs:
   aside_image:
     type: image
     options:
+      width: 2000
+      height: 2000
+      resize_style: contain
+      max_file_size: 20480
       path: assets/cms/site-images
   aside_image_alt:
     type: text
@@ -589,6 +606,10 @@ _inputs:
     type: image
     label: Image
     options:
+      width: 2000
+      height: 2000
+      resize_style: contain
+      max_file_size: 20480
       path: assets/cms/site-images
   alt:
     type: text
@@ -700,6 +721,10 @@ _inputs:
     type: image
     label: Photo
     options:
+      width: 2000
+      height: 2000
+      resize_style: contain
+      max_file_size: 20480
       path: assets/cms/people
   bio:
     type: array
@@ -724,36 +749,64 @@ _inputs:
   hero_image:
     type: image
     options:
+      width: 2000
+      height: 2000
+      resize_style: contain
+      max_file_size: 20480
       path: assets/cms/site-images
   welcome_image:
     type: image
     label: Welcome image
     options:
+      width: 2000
+      height: 2000
+      resize_style: contain
+      max_file_size: 20480
       path: assets/cms/site-images
   room_image:
     type: image
     label: Room image
     options:
+      width: 2000
+      height: 2000
+      resize_style: contain
+      max_file_size: 20480
       path: assets/cms/site-images
   history_image_1:
     type: image
     label: History image 1
     options:
+      width: 2000
+      height: 2000
+      resize_style: contain
+      max_file_size: 20480
       path: assets/cms/site-images
   history_image_2:
     type: image
     label: History image 2
     options:
+      width: 2000
+      height: 2000
+      resize_style: contain
+      max_file_size: 20480
       path: assets/cms/site-images
   history_image_3:
     type: image
     label: History image 3
     options:
+      width: 2000
+      height: 2000
+      resize_style: contain
+      max_file_size: 20480
       path: assets/cms/site-images
   feature_image:
     type: image
     label: Feature image
     options:
+      width: 2000
+      height: 2000
+      resize_style: contain
+      max_file_size: 20480
       path: assets/cms/page-images
   feature_image_alt:
     type: text
