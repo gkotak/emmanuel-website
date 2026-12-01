@@ -70,8 +70,28 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({'styles.css': 'styles.css'})
   eleventyConfig.addPassthroughCopy({'components.css': 'components.css'})
   eleventyConfig.addPassthroughCopy({'image-slot.js': 'image-slot.js'})
-  eleventyConfig.addPassthroughCopy({ui_kits: 'ui_kits'})
-  eleventyConfig.addPassthroughCopy({'index.html': 'index.html'})
+
+  /**
+   * The site used to live under /ui_kits/website/ (a leftover of the original
+   * design kit). Pages are now built at the root; leave a small redirect page
+   * at each old address so existing links, bookmarks and search results still
+   * land on the right page.
+   */
+  eleventyConfig.on('eleventy.after', ({dir}) => {
+    const out = dir.output
+    const legacy = path.join(out, 'ui_kits', 'website')
+    fs.mkdirSync(legacy, {recursive: true})
+    const stub = (to) =>
+      `<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8" />` +
+      `<title>Emmanuel Church</title><meta name="robots" content="noindex" />` +
+      `<link rel="canonical" href="${to}" /><meta http-equiv="refresh" content="0;url=${to}" />` +
+      `<script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script>` +
+      `</head><body><p><a href="${to}">Continue to Emmanuel Church</a></p></body></html>\n`
+    for (const f of fs.readdirSync(out)) {
+      if (!f.endsWith('.html')) continue
+      fs.writeFileSync(path.join(legacy, f), stub(f === 'index.html' ? '/' : '/' + f))
+    }
+  })
 
   eleventyConfig.addGlobalData('cmsMeta', () => readJson('_meta.json', {}))
 

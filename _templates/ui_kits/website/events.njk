@@ -1,5 +1,5 @@
 ---
-permalink: /ui_kits/website/events.html
+permalink: /events.html
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -7,7 +7,7 @@ permalink: /ui_kits/website/events.html
 <meta charset="utf-8" />
 <title>Special Services &amp; Events — Emmanuel Church, West Hampstead</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="stylesheet" href="../../styles.css" />
+<link rel="stylesheet" href="/styles.css" />
 <style>
   .ev-feature { display:grid; grid-template-columns:0.85fr 1fr; gap:0; border:1px solid var(--line); background:#fff; margin-bottom:64px; }
   .ev-feature .poster { background:var(--navy); display:flex; align-items:center; justify-content:center; padding:38px; }
@@ -69,7 +69,7 @@ permalink: /ui_kits/website/events.html
 
   <section class="em-pagehead em-pagehead--band em-pagehead--plain">
     <div class="inner">
-      <div class="em-breadcrumb"><a href="/ui_kits/website/index.html">Home</a><span class="sep">/</span><a href="#">What's On</a><span class="sep">/</span><span>Special Services &amp; Events</span></div>
+      <div class="em-breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="#">What's On</a><span class="sep">/</span><span>Special Services &amp; Events</span></div>
       <h1>Special services &amp; events</h1>
     </div>
   </section>
@@ -82,7 +82,7 @@ permalink: /ui_kits/website/events.html
           <div class="t">Looking for dates &amp; times?</div>
           <p>See the full calendar — every service and event, week by week.</p>
         </div>
-        <a href="/ui_kits/website/calendar.html" class="em-btn em-btn--primary">Open the monthly calendar →</a>
+        <a href="/calendar.html" class="em-btn em-btn--primary">Open the monthly calendar →</a>
       </div>
 
       {# events are sorted featured first, then newest first, so the first one is the headline #}
@@ -102,8 +102,8 @@ permalink: /ui_kits/website/events.html
           <div class="ev-date">{{ featuredEvent.display_date if featuredEvent.display_date else (featuredEvent.date | eventDate) }}</div>
           <p>{{ featuredEvent.deck }}</p>
           <div class="acts">
-            <a href="/ui_kits/website/event-{{ featuredEvent.slug }}.html" class="em-btn em-btn--primary">View event</a>
-            <a href="/ui_kits/website/calendar.html" class="em-btn em-btn--outline">See on calendar</a>
+            <a href="/event-{{ featuredEvent.slug }}.html" class="em-btn em-btn--primary">View event</a>
+            <a href="/calendar.html" class="em-btn em-btn--outline">See on calendar</a>
           </div>
         </div>
       </div>
@@ -113,7 +113,7 @@ permalink: /ui_kits/website/events.html
         {% for ev in events %}
           {% if ev.slug != featuredEvent.slug %}
           {% set thumbSrc = (ev.posters[0].url if ev.posters[0].url else ev.posters[0].uploadUrl) if ev.posters and ev.posters.length else null %}
-          <a href="/ui_kits/website/event-{{ ev.slug }}.html" class="ev-card">
+          <a href="/event-{{ ev.slug }}.html" class="ev-card">
             <div class="thumb">
               {% if thumbSrc %}<img src="{{ thumbSrc }}" alt="{{ ev.title }}" />{% endif %}
             </div>
@@ -134,7 +134,7 @@ permalink: /ui_kits/website/events.html
   <section class="em-callout">
     <div class="inner">
       <div><h3>Never miss what's on.</h3><p>Join our mailing list for the fortnightly newsletter, with services, events and news from across the parish.</p></div>
-      <div style="display:flex;gap:14px;flex-wrap:wrap"><a href="https://emmanuelnw6.us9.list-manage.com/subscribe?u=82a1a8e47d9788dccae693588&id=bbf2ae4052" target="_blank" rel="noopener" class="em-btn em-btn--tan">Join the newsletter</a><a href="/ui_kits/website/calendar.html" class="em-btn em-btn--ghost-light">Events calendar</a></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap"><a href="https://emmanuelnw6.us9.list-manage.com/subscribe?u=82a1a8e47d9788dccae693588&id=bbf2ae4052" target="_blank" rel="noopener" class="em-btn em-btn--tan">Join the newsletter</a><a href="/calendar.html" class="em-btn em-btn--ghost-light">Events calendar</a></div>
     </div>
   </section>
 

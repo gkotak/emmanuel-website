@@ -32,7 +32,7 @@ Images are inline on the page (or on person records), not a Site Images library.
 ```bash
 cd site-cloudcannon
 npm install
-npm run dev          # http://localhost:8081/ui_kits/website/
+npm run dev          # http://localhost:8081/
 ```
 
 ## Connect CloudCannon

@@ -1,5 +1,5 @@
 ---
-permalink: /ui_kits/website/calendar.html
+permalink: /calendar.html
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -7,7 +7,7 @@ permalink: /ui_kits/website/calendar.html
 <meta charset="utf-8" />
 <title>Weekly Calendar — Emmanuel Church, West Hampstead</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="stylesheet" href="../../styles.css" />
+<link rel="stylesheet" href="/styles.css" />
 <style>
   .cal-shell { max-width:1320px; margin:0 auto; padding:0 var(--gutter); }
   .cal-toolbar { display:flex; align-items:center; gap:24px; flex-wrap:wrap; padding-bottom:24px; margin-bottom:0; border-bottom:1.5px solid var(--rule-ink); }
@@ -106,7 +106,7 @@ permalink: /ui_kits/website/calendar.html
 
   <section class="em-pagehead em-pagehead--band em-pagehead--plain">
     <div class="inner">
-      <div class="em-breadcrumb"><a href="/ui_kits/website/index.html">Home</a><span class="sep">/</span><a href="#">What's On</a><span class="sep">/</span><span>Weekly Calendar</span></div>
+      <div class="em-breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="#">What's On</a><span class="sep">/</span><span>Weekly Calendar</span></div>
       <h1>Weekly calendar</h1>
       <p class="deck">Everything happening at Emmanuel: our regular services, weekly bookings in the church, as well as concerts, special events and services.</p>
     </div>
@@ -135,13 +135,13 @@ permalink: /ui_kits/website/calendar.html
 
       <div id="calView"></div>
     </div>
-    <p class="cal-foot-note">All are welcome at every service and event. Click a special event for full details, or see our <a href="/ui_kits/website/service-times.html" style="color:var(--brown)">service &amp; prayer times</a>.</p>
+    <p class="cal-foot-note">All are welcome at every service and event. Click a special event for full details, or see our <a href="/service-times.html" style="color:var(--brown)">service &amp; prayer times</a>.</p>
   </section>
 
   <section class="em-callout">
     <div class="inner">
       <div><h3>Plan your visit.</h3><p>Whether for a Sunday service or a special festival, there is a place for you at Emmanuel.</p></div>
-      <div style="display:flex;gap:14px;flex-wrap:wrap"><a href="/ui_kits/website/events.html" class="em-btn em-btn--tan">Browse special events</a><a href="/ui_kits/website/im-new.html" class="em-btn em-btn--ghost-light">What to expect</a></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap"><a href="/events.html" class="em-btn em-btn--tan">Browse special events</a><a href="/im-new.html" class="em-btn em-btn--ghost-light">What to expect</a></div>
     </div>
   </section>
 
@@ -168,7 +168,7 @@ permalink: /ui_kits/website/calendar.html
     var SPECIAL = [
       {% for ev in events %}
         {% if ev.date %}
-        {date:"{{ ev.date | isoDate }}", time:"{{ ev.start_time if ev.start_time else '10:30' }}", end:"{{ ev.end_time }}", title:"{{ ev.title | replace('"', '&quot;') }}", desc:{{ (ev.deck or '') | trim | dump | safe }}, kind:"other", href:"/ui_kits/website/event-{{ ev.slug }}.html"}{% if not loop.last %},{% endif %}
+        {date:"{{ ev.date | isoDate }}", time:"{{ ev.start_time if ev.start_time else '10:30' }}", end:"{{ ev.end_time }}", title:"{{ ev.title | replace('"', '&quot;') }}", desc:{{ (ev.deck or '') | trim | dump | safe }}, kind:"other", href:"/event-{{ ev.slug }}.html"}{% if not loop.last %},{% endif %}
         {% endif %}
       {% endfor %}
     ];
@@ -185,7 +185,7 @@ permalink: /ui_kits/website/calendar.html
     var SPANS = [
       {% for ev in events %}
         {% if 'exhibition' in ev.title | lower %}
-        {from:"{{ ev.date | isoDate }}", to:"{{ ev.date | isoDate }}", title:"{{ ev.title | replace('"', '&quot;') }}", desc:{{ (ev.deck or '') | trim | dump | safe }}, kind:"other", href:"/ui_kits/website/event-{{ ev.slug }}.html"}{% if not loop.last %},{% endif %}
+        {from:"{{ ev.date | isoDate }}", to:"{{ ev.date | isoDate }}", title:"{{ ev.title | replace('"', '&quot;') }}", desc:{{ (ev.deck or '') | trim | dump | safe }}, kind:"other", href:"/event-{{ ev.slug }}.html"}{% if not loop.last %},{% endif %}
         {% endif %}
       {% endfor %}
     ];
@@ -256,7 +256,7 @@ permalink: /ui_kits/website/calendar.html
       RECURRING.forEach(function(r){
         if(r.dows.indexOf(dow)===-1) return;
         list.push({time:r.time,end:r.end,title:r.title,desc:r.desc,kind:r.kind,paused:isPaused(r,key),
-                   href:'/ui_kits/website/service-times.html'});
+                   href:'/service-times.html'});
       });
       SPECIAL.forEach(function(s){ if(s.date===key){ list.push({time:s.time,end:s.end,title:s.title,desc:s.desc,kind:s.kind,href:s.href}); }});
       OTHER.forEach(function(s){

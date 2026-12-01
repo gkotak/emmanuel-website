@@ -3,7 +3,7 @@ pagination:
   data: events
   size: 1
   alias: ev
-permalink: /ui_kits/website/event-{{ ev.slug }}.html
+permalink: /event-{{ ev.slug }}.html
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -11,7 +11,7 @@ permalink: /ui_kits/website/event-{{ ev.slug }}.html
 <meta charset="utf-8" />
 <title>{{ ev.title }} — Emmanuel Church, West Hampstead</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="stylesheet" href="../../styles.css" />
+<link rel="stylesheet" href="/styles.css" />
 <style>
   .ed-wrap { display:grid; grid-template-columns:0.9fr 1fr; gap:56px; align-items:start; }
   .ed-posters { display:flex; flex-direction:column; gap:24px; position:sticky; top:28px; }
@@ -39,7 +39,7 @@ permalink: /ui_kits/website/event-{{ ev.slug }}.html
 
   <section class="em-pagehead em-pagehead--band em-pagehead--plain">
     <div class="inner">
-      <div class="em-breadcrumb"><a href="/ui_kits/website/index.html">Home</a><span class="sep">/</span><a href="/ui_kits/website/events.html">Special Events</a><span class="sep">/</span><span>{{ ev.title }}</span></div>
+      <div class="em-breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/events.html">Special Events</a><span class="sep">/</span><span>{{ ev.title }}</span></div>
       <h1>{{ ev.title }}</h1>
       <p class="deck">{{ ev.deck }}</p>
       <div class="meta-row">
@@ -71,7 +71,7 @@ permalink: /ui_kits/website/event-{{ ev.slug }}.html
           {% if ev.body %}{{ ev.body | safe }}{% endif %}
 
           <div class="ed-acts">
-            <a href="/ui_kits/website/contact.html" class="em-btn em-btn--primary">Ask a question</a>
+            <a href="/contact.html" class="em-btn em-btn--primary">Ask a question</a>
           </div>
         </div>
       </div>
@@ -83,7 +83,7 @@ permalink: /ui_kits/website/event-{{ ev.slug }}.html
 
       <div class="ed-pager">
         {% if newerEv %}
-        <a class="prev" href="/ui_kits/website/event-{{ newerEv.slug }}.html">
+        <a class="prev" href="/event-{{ newerEv.slug }}.html">
           <span class="lbl">Newer event</span>
           <span class="ttl">{{ newerEv.title }}</span>
         </a>
@@ -92,7 +92,7 @@ permalink: /ui_kits/website/event-{{ ev.slug }}.html
         {% endif %}
 
         {% if olderEv %}
-        <a class="next" href="/ui_kits/website/event-{{ olderEv.slug }}.html">
+        <a class="next" href="/event-{{ olderEv.slug }}.html">
           <span class="lbl">Older event</span>
           <span class="ttl">{{ olderEv.title }}</span>
         </a>

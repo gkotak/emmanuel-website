@@ -1,5 +1,5 @@
 ---
-permalink: /ui_kits/website/index.html
+permalink: /
 title: A church in the heart of West Hampstead
 subtitle: Welcome to Emmanuel, an inclusive community in the catholic tradition
   of the Church of England, in the heart of West Hampstead since 1897.
@@ -26,7 +26,7 @@ welcome_image_alt: A large, diverse group of parishioners gathered together in t
 <meta charset="utf-8" />
 <title>Emmanuel Church, West Hampstead</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="stylesheet" href="../../styles.css" />
+<link rel="stylesheet" href="/styles.css" />
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); font-family: var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -154,7 +154,7 @@ welcome_image_alt: A large, diverse group of parishioners gathered together in t
       <h1 data-editable="text" data-prop="title" data-type="span">{{ title }}</h1>
       <p class="em-hero__tagline" data-editable="text" data-prop="subtitle" data-type="text">{{ subtitle }}</p>
       <div class="em-hero__cta">
-        <a href="/ui_kits/website/im-new.html" class="em-btn em-btn--tan">I'm new — what to expect</a>
+        <a href="/im-new.html" class="em-btn em-btn--tan">I'm new — what to expect</a>
       </div>
     </div>
   </section>
@@ -173,7 +173,7 @@ welcome_image_alt: A large, diverse group of parishioners gathered together in t
           {% for para in intro_content.split("\n\n") %}<p>{{ para | trim | safe }}</p>{% endfor %}
         </div>
         <div class="link-row">
-          <a href="/ui_kits/website/history.html" class="em-readmore" style="color:var(--ink);border-color:var(--ink)">Our story since 1897</a>
+          <a href="/history.html" class="em-readmore" style="color:var(--ink);border-color:var(--ink)">Our story since 1897</a>
         </div>
       </div>
     </div>
@@ -187,7 +187,7 @@ welcome_image_alt: A large, diverse group of parishioners gathered together in t
           <div class="em-ornament">Join us on Sundays &amp; in the week</div>
           <h2>Worship at Emmanuel</h2>
         </div>
-        <a href="/ui_kits/website/service-times.html" class="em-readmore">See details →</a>
+        <a href="/service-times.html" class="em-readmore">See details →</a>
       </div>
       <div class="em-services-grid">
         {% for st in serviceTimes | byDayThenTime %}
@@ -209,19 +209,19 @@ welcome_image_alt: A large, diverse group of parishioners gathered together in t
         <p>There are many ways to be part of our community — from worshipping with us on Sunday to singing in the choir, running a club for our children, or helping with outreach into West Hampstead.</p>
       </div>
       <div class="gi-grid">
-        <a href="/ui_kits/website/children-families.html" class="em-tile">
+        <a href="/children-families.html" class="em-tile">
           <div class="icon"><svg viewbox="0 0 48 48"><circle cx="24" cy="16" r="6" /><path d="M12 40c0-7 5-12 12-12s12 5 12 12" /><circle cx="14" cy="18" r="3" /><circle cx="34" cy="18" r="3" /></svg></div>
           <h3>Children and Youth</h3>
           <p>Sunday Children's Church, Forest Church in the garden, Stay &amp; Play and our weekly Joyful Noise Eucharist.</p>
           <span class="arr">Learn more →</span>
         </a>
-        <a href="/ui_kits/website/music.html" class="em-tile">
+        <a href="/music.html" class="em-tile">
           <div class="icon"><svg viewbox="0 0 48 48"><path d="M16 36V14l20-4v22" /><circle cx="14" cy="36" r="4" /><circle cx="34" cy="32" r="4" /></svg></div>
           <h3>Music &amp; Choir</h3>
           <p>Our parish choir leads the 10:30 Sung Eucharist and rehearses weekly. New singers are always welcome.</p>
           <span class="arr">Sing with us →</span>
         </a>
-        <a href="/ui_kits/website/community-outreach.html" class="em-tile">
+        <a href="/community-outreach.html" class="em-tile">
           <div class="icon"><svg viewbox="0 0 48 48"><path d="M14 28l8-8 6 6 8-10" /><path d="M28 16h8v8" /><path d="M8 40h32" /></svg></div>
           <h3>Community Outreach</h3>
           <p>Practical love for our neighbours through food, shelter and friendship across the parish we serve.</p>
@@ -232,12 +232,12 @@ welcome_image_alt: A large, diverse group of parishioners gathered together in t
           <h3>Life Events</h3>
           <p>Baptisms, weddings, confirmations and funerals — marking the great moments of life in this place.</p>
           <div class="gi-links">
-            <a href="/ui_kits/website/baptisms.html">Baptisms</a>
-            <a href="/ui_kits/website/weddings.html">Weddings</a>
-            <a href="/ui_kits/website/funerals.html">Funerals</a>
+            <a href="/baptisms.html">Baptisms</a>
+            <a href="/weddings.html">Weddings</a>
+            <a href="/funerals.html">Funerals</a>
           </div>
         </div>
-        <a href="/ui_kits/website/room-hire.html" class="em-tile">
+        <a href="/room-hire.html" class="em-tile">
           <div class="icon"><svg viewbox="0 0 48 48"><rect x="8" y="14" width="32" height="22" /><path d="M8 22h32M16 14V8M32 14V8" /></svg></div>
           <h3>Hire Our Space</h3>
           <p>A beautiful Victorian church available for concerts, rehearsals, meetings and community events.</p>
@@ -252,7 +252,7 @@ welcome_image_alt: A large, diverse group of parishioners gathered together in t
     <div class="em-inner">
       <div class="em-section-head">
         <div class="titleblock"><h2>Special events &amp; news</h2></div>
-        <a href="/ui_kits/website/calendar.html" class="em-readmore">Weekly Calendar →</a>
+        <a href="/calendar.html" class="em-readmore">Weekly Calendar →</a>
       </div>
       <div class="news-grid">
         {% for ev in events %}{% if loop.index0 < 3 %}
@@ -268,7 +268,7 @@ welcome_image_alt: A large, diverse group of parishioners gathered together in t
           <div class="em-news-card__body">
             <h3>{{ ev.title }}</h3>
             <p>{{ ev.deck }}</p>
-            <a href="/ui_kits/website/event-{{ ev.slug }}.html" class="em-readmore">Read more →</a>
+            <a href="/event-{{ ev.slug }}.html" class="em-readmore">Read more →</a>
           </div>
         </article>
         {% endif %}{% endfor %}
@@ -287,7 +287,7 @@ welcome_image_alt: A large, diverse group of parishioners gathered together in t
       <div class="right">
         <div><div class="figure">£15k</div><div class="figure-label">Monthly running cost</div></div>
         <a href="https://www.parishgiving.org.uk/donors/find-your-parish/west-hampstead-emmanuel-nw6-1ju" target="_blank" rel="noopener" class="em-btn em-btn--tan">Donate via Parish Giving Scheme</a>
-        <a href="/ui_kits/website/donations.html#newsletter" style="color:rgba(255,255,255,0.7);font-size:14px;font-weight:500">Other ways to give →</a>
+        <a href="/donations.html#newsletter" style="color:rgba(255,255,255,0.7);font-size:14px;font-weight:500">Other ways to give →</a>
       </div>
     </div>
   </section>
