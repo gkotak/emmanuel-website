@@ -15,7 +15,7 @@
     {% for r in roomRates %}
     <tr{% if r.featured %} class="feature"{% endif %}>
       <td class="room">{{ r.room }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</td>
-      <td class="rate num">{{ r.rate }}</td>
+      <td class="rate num">{% for part in r.rate.split(" or ") %}<span class="rp">{{ part | trim }}</span>{% if not loop.last %} or {% endif %}{% endfor %}</td>
       <td class="cap num">{{ r.capacity }}</td>
     </tr>
     {% endfor %}

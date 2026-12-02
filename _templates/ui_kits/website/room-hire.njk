@@ -47,7 +47,7 @@ callout:
   .em-intro + .em-section { padding-top: 56px; }
 
   @media (max-width: 768px) {
-    .rh-gallery { grid-template-columns: 1fr; gap: 12px; }
+    .rh-gallery { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .em-table { font-size: 13px; }
     .em-table th, .em-table td { padding: 10px 10px; }
   }
@@ -77,7 +77,7 @@ callout:
     <div class="inner">
       <div class="em-body">
         <div data-editable="text" data-prop="intro_content" data-type="html">
-          {% for para in intro_content.split("\n\n") %}<p>{{ para | trim | safe }}</p>{% endfor %}
+          {{ intro_content | md | safe }}
         </div>
       </div>
       <aside class="em-aside">

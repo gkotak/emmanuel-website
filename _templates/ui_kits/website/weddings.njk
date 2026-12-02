@@ -78,7 +78,7 @@ callout:
   .wedding-photo-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
   .wedding-photo-row .em-well { height: 280px; }
   @media (max-width: 1024px) { .wedding-photo-row { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .wedding-photo-row { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .wedding-photo-row { grid-template-columns: minmax(0, 1fr); } }
 
   @media (max-width: 768px) {
     .em-pagehead .meta-row { flex-direction: column; gap: 14px; }
@@ -109,7 +109,7 @@ callout:
     <div class="inner">
       <div class="em-body">
         <div data-editable="text" data-prop="intro_content" data-type="html">
-          {% for para in intro_content.split("\n\n") %}<p>{{ para | trim | safe }}</p>{% endfor %}
+          {{ intro_content | md | safe }}
         </div>
         <div class="wedding-photo-row" style="margin-top:36px" data-editable="array" data-prop="wedding_images">
         {% for photo in wedding_images %}

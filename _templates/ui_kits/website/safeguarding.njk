@@ -64,7 +64,7 @@ callout:
     <div class="inner">
       <div class="em-body">
         <div data-editable="text" data-prop="intro_content" data-type="html">
-          {% for para in intro_content.split("\n\n") %}<p>{{ para | trim | safe }}</p>{% endfor %}
+          {{ intro_content | md | safe }}
         </div>
 
 <p>The PCC of this Church agreed and adopted the following Policy at its meeting on <strong>18 May 2025</strong>. The PCC shall review this policy annually. Each person who works within this church community will agree to abide by this policy and the guidelines established by this church.</p>

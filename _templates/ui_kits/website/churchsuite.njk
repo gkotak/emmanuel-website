@@ -34,7 +34,7 @@ invited_heading: Already invited?
     <div class="inner">
       <div class="em-body">
         <div data-editable="text" data-prop="intro_content" data-type="html">
-          {% for para in intro_content.split("\n\n") %}<p>{{ para | trim | safe }}</p>{% endfor %}
+          {{ intro_content | md | safe }}
         </div>
         <h3>{{ access_heading }}</h3>
         <p>For security reasons you cannot create an account yourself. Access is by invitation from the parish office. If you worship with us regularly and would like a My ChurchSuite login, email <a href="mailto:info@emmanuelnw6.com">info@emmanuelnw6.com</a> and we will send you an invite.</p>

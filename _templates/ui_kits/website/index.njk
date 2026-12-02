@@ -94,7 +94,7 @@ welcome_image_alt: A large, diverse group of parishioners gathered together in t
     .em-service-card .desc { display: none; }
 
     /* Welcome section */
-    .welcome .inner { grid-template-columns: 1fr; gap: 36px; }
+    .welcome .inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .welcome .em-well { aspect-ratio: 16/9; }
     .welcome h2 { font-size: 34px; margin-top: 0; }
 
@@ -109,19 +109,19 @@ welcome_image_alt: A large, diverse group of parishioners gathered together in t
 
     /* Support section */
     .support { padding: 56px var(--gutter); }
-    .support .inner { grid-template-columns: 1fr; gap: 32px; }
+    .support .inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .support h2 { font-size: 34px; }
     .support .figure { font-size: 56px; }
     .support p { font-size: 15px; }
 
     /* Welcome section */
-    .welcome .inner { grid-template-columns: 1fr; gap: 32px; }
+    .welcome .inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .welcome .em-well { aspect-ratio: 16/9; }
     .welcome h2 { font-size: 32px; margin-top: 0; }
     .welcome p { font-size: 15px; }
 
     /* Events/news grid */
-    .news-grid { grid-template-columns: 1fr; gap: 20px; }
+    .news-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .em-news-card h3 { font-size: 20px; }
     .em-news-card__body { padding: 20px 20px 24px; }
 
@@ -135,7 +135,7 @@ welcome_image_alt: A large, diverse group of parishioners gathered together in t
   }
 
   @media (max-width: 480px) {
-    .gi-grid { grid-template-columns: 1fr; gap: 10px; }
+    .gi-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .ww-grid { grid-template-columns: 1fr 1fr; }
     .home-services .head h2 { font-size: 26px; }
   }
@@ -173,7 +173,7 @@ welcome_image_alt: A large, diverse group of parishioners gathered together in t
         <div class="em-ornament">A Warm Welcome</div>
         <h2 data-editable="text" data-prop="callout_heading" data-type="span">{{ callout_heading }}</h2>
         <div data-editable="text" data-prop="intro_content" data-type="html">
-          {% for para in intro_content.split("\n\n") %}<p>{{ para | trim | safe }}</p>{% endfor %}
+          {{ intro_content | md | safe }}
         </div>
         <div class="link-row">
           <a href="/history.html" class="em-readmore" style="color:var(--ink);border-color:var(--ink)">Our story since 1897</a>

@@ -171,7 +171,7 @@ callout: []
   .cf-grouphead { max-width: 760px; margin-bottom: 52px; }
   .cf-grouphead h2 { font-family: var(--font-editorial); font-style: normal; font-size: 60px; font-weight: 500; color: var(--navy); margin: 14px 0 0; letter-spacing: -0.02em; line-height: 1; }
   .cf-twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .cf-twocol.is-solo { grid-template-columns: 1fr; }
+  .cf-twocol.is-solo { grid-template-columns: minmax(0, 1fr); }
   .cf-card { background: #fff; border: 1px solid var(--line); padding: 40px 38px; }
   .cf-card .ages { font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brown); }
   .cf-card h3 { font-family: var(--font-display); font-size: 30px; font-weight: 600; color: var(--navy); margin: 10px 0 16px; letter-spacing: -0.01em; }
@@ -233,16 +233,16 @@ callout: []
   .cf-dbs p { font-size: 18px; line-height: 1.65; color: var(--ink-soft); margin: 0; max-width: 56em; }
 
   @media (max-width: 768px) {
-    .cf-intro .inner { grid-template-columns: 1fr; gap: 36px; }
-    .cf-twocol { grid-template-columns: 1fr; gap: 20px; }
+    .cf-intro .inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .cf-twocol { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .cf-stack { gap: 20px; }
-    .cf-card.has-media, .cf-stack .cf-card.has-media:nth-child(even) { grid-template-columns: 1fr; }
+    .cf-card.has-media, .cf-stack .cf-card.has-media:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
     .cf-card.has-media .media, .cf-stack .cf-card.has-media:nth-child(even) .media { order: 0; min-height: 0; aspect-ratio: 4 / 3; }
     .cf-card.has-media .txt { padding: 28px 24px 30px; }
-    .cf-steps { grid-template-columns: 1fr; gap: 16px; }
-    .cf-admissions .inner { grid-template-columns: 1fr; gap: 36px; }
-    .cf-schoolsection .inner { grid-template-columns: 1fr; gap: 36px; }
-    .cf-room { grid-template-columns: 1fr; }
+    .cf-steps { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .cf-admissions .inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .cf-schoolsection .inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .cf-room { grid-template-columns: minmax(0, 1fr); }
     .cf-room .media { min-height: 200px; order: -1; }
     .cf-dbs { flex-direction: column; align-items: flex-start; gap: 12px; }
   }
@@ -290,7 +290,7 @@ callout: []
     <div class="inner">
       <div class="intro-body">
         <div data-editable="text" data-prop="intro_content" data-type="html">
-          {% for para in intro_content.split("\n\n") %}<p>{{ para | trim | safe }}</p>{% endfor %}
+          {{ intro_content | md | safe }}
         </div>
       </div>
       <a href="service-times.html" class="em-readmore" style="margin-top:24px">See all service times →</a>

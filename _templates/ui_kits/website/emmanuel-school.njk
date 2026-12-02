@@ -43,7 +43,7 @@ intro_content: >-
     <div class="inner">
       <div class="em-body">
         <div data-editable="text" data-prop="intro_content" data-type="html">
-          {% for para in intro_content.split("\n\n") %}<p>{{ para | trim | safe }}</p>{% endfor %}
+          {{ intro_content | md | safe }}
         </div>
       <h3>Applying through the church route</h3>
         <p>If you are considering applying for a place at Emmanuel School for your child, please make very sure that you familiarise yourself with the admissions criteria.</p>

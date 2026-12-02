@@ -131,7 +131,7 @@ aside_image_alt: Food donations collected at Emmanuel
         </div>
         {% endif %}
         <div data-editable="text" data-prop="intro_content" data-type="html">
-          {% for para in intro_content.split("\n\n") %}<p>{{ para | trim | safe }}</p>{% endfor %}
+          {{ intro_content | md | safe }}
         </div>
 
         <div data-editable="array" data-prop="projects">

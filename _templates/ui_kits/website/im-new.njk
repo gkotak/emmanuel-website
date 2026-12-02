@@ -130,11 +130,15 @@ access_cards:
   .sec-iconitem__body { font-size: 14px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
 
   @media (max-width: 768px) {
-    .intro .inner { grid-template-columns: 1fr; gap: 36px; }
-    .sec-cards { grid-template-columns: 1fr; gap: 16px; }
+    .welcome-hero { height: auto; min-height: 440px; }
+    .welcome-hero h1 { font-size: 64px; line-height: 0.95; }
+    .intro { padding-top: 56px; }
+    .intro [data-prop="intro_content"] > p:first-child { font-size: 24px; margin-bottom: 26px; }
+    .intro .inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .sec-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .sec-card { padding: 24px 20px; }
-    .sec--iconlist .sec__inner { grid-template-columns: 1fr; gap: 32px; }
-    .sec-iconlist__items { grid-template-columns: 1fr; gap: 20px; }
+    .sec--iconlist .sec__inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .sec-iconlist__items { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   }
 </style>
 <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
@@ -160,7 +164,7 @@ access_cards:
     <div class="inner">
       <div class="intro-body">
         <div data-editable="text" data-prop="intro_content" data-type="html">
-          {% for para in intro_content.split("\n\n") %}<p>{{ para | trim | safe }}</p>{% endfor %}
+          {{ intro_content | md | safe }}
         </div>
       </div>
       <aside class="em-aside">

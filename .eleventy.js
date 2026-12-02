@@ -93,6 +93,10 @@ module.exports = function (eleventyConfig) {
     }
   })
 
+  /** Render a CloudCannon markdown field (bold, links, lists; inline HTML kept). */
+  const md = require('markdown-it')({html: true, linkify: false, typographer: false})
+  eleventyConfig.addFilter('md', (text) => (text ? md.render(String(text)) : ''))
+
   eleventyConfig.addGlobalData('cmsMeta', () => readJson('_meta.json', {}))
 
   eleventyConfig.addGlobalData('serviceTimes', () => {

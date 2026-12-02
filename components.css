@@ -755,7 +755,7 @@ html, body { margin: 0; padding: 0; }
 .em-clergy-rows .em-member h3 { font-size: 30px; margin: 10px 0 16px; }
 .em-clergy-rows .em-member p + p { margin-top: 16px; }
 @media (max-width: 720px){
-  .em-clergy-rows .em-member { grid-template-columns: 1fr; gap: 22px; }
+  .em-clergy-rows .em-member { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 }
 
 /* ---------- Qualifying / checklist list ---------- */
@@ -900,21 +900,21 @@ html, body { margin: 0; padding: 0; }
   .em-services-grid { grid-template-columns: 1fr 1fr; }
 
   /* --- Intro / aside layout --- */
-  .em-intro .inner { grid-template-columns: 1fr; gap: 40px; }
-  .em-split { grid-template-columns: 1fr; gap: 40px; }
-  .em-split--wide-aside { grid-template-columns: 1fr; }
+  .em-intro .inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .em-split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .em-split--wide-aside { grid-template-columns: minmax(0, 1fr); }
 
   /* --- Team grid --- */
   .em-team-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
-  .em-member--lead { grid-column: span 1; grid-template-columns: 1fr; gap: 24px; }
+  .em-member--lead { grid-column: span 1; grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .em-clergy-rows { gap: 32px; }
-  .em-clergy-rows .em-member { grid-template-columns: 1fr; gap: 24px; }
+  .em-clergy-rows .em-member { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 
   /* --- Events/news grid --- */
   .em-news-card { break-inside: avoid; }
 
   /* --- Feature (2-col image+text) --- */
-  .em-feature { grid-template-columns: 1fr; gap: 32px; }
+  .em-feature { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .em-feature--reverse .media { order: 0; }
 
   /* --- Callout --- */
@@ -940,11 +940,35 @@ html, body { margin: 0; padding: 0; }
   .em-body .em-lead { font-size: 18px; }
 }
 
+/* Long email addresses and web links wrap rather than push the page wider than a phone screen. */
+.em-body a, .em-aside a, .ct-contactcard a, a[href^="mailto:"] { overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .em-table thead th { padding: 0 8px 12px; letter-spacing: 0.1em; }
+  .em-table tbody td { padding: 16px 8px; }
+  .em-table thead th:first-child, .em-table tbody td:first-child { padding-left: 0; }
+  .em-table thead th:last-child, .em-table tbody td:last-child { padding-right: 0; }
+  .em-table .room, .em-table .rate { font-size: 17px; }
+  .em-table th.num, .em-table td.num { width: 1%; }
+  .em-table .rate { white-space: normal; }
+  .em-table .rate .rp { white-space: nowrap; }
+  /* Opening paragraph of page intros: a touch smaller on phones. */
+  .em-body [data-prop="intro_content"] > p:first-child { font-size: 24px; }
+}
+
+@media (max-width: 400px) {
+  .em-btn { white-space: normal; max-width: 100%; }
+  .em-table thead th { font-size: 10px; letter-spacing: 0.06em; padding-left: 6px; padding-right: 6px; }
+  .em-table tbody td { padding: 14px 6px; }
+  .em-table .room, .em-table .rate { font-size: 16px; }
+  .em-table .cap { font-size: 14px; }
+}
+
 @media (max-width: 480px) {
   /* --- Extra-small: single column everything --- */
-  .em-services-grid { grid-template-columns: 1fr; }
-  .em-team-grid { grid-template-columns: 1fr; }
-  .em-footer-top { grid-template-columns: 1fr; }
+  .em-services-grid { grid-template-columns: minmax(0, 1fr); }
+  .em-team-grid { grid-template-columns: minmax(0, 1fr); }
+  .em-footer-top { grid-template-columns: minmax(0, 1fr); }
   .em-hero h1 { font-size: 34px; }
   .em-pagehead h1 { font-size: 30px; }
   .em-sectionhead h2, .em-section-head h2 { font-size: 26px; }

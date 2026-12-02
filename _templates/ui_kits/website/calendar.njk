@@ -74,7 +74,7 @@ permalink: /calendar.html
   /* Phones: the week stacks one day under another with names in full, and the
      month grid shrinks to coloured markers; tapping a day opens it in the week. */
   @media (max-width:760px) {
-    .cal-weekview { grid-template-columns:1fr; }
+    .cal-weekview { grid-template-columns:minmax(0, 1fr); }
     .cal-wcol { min-height:0; border-right:none; border-bottom:1px solid var(--line); }
     .cal-wcol:last-child { border-bottom:none; }
     .cal-whead { display:flex; align-items:baseline; gap:10px; padding:12px 14px 10px; }

@@ -125,7 +125,7 @@ callout:
   .bp-dot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
   @media (max-width: 860px) {
-    .bp-sacrament { grid-template-columns: 1fr; }
+    .bp-sacrament { grid-template-columns: minmax(0, 1fr); }
     .bp-sacrament__text { padding: 28px 24px; order: 2; }
     .bp-sacrament__media { order: 1; }
     .bp-sacrament__media > .bp-slide, .bp-slider { min-height: 0; aspect-ratio: 16/10; }
@@ -153,7 +153,7 @@ callout:
     <div class="inner">
       <div class="em-body">
         <div data-editable="text" data-prop="intro_content" data-type="html">
-          {% for para in intro_content.split("\n\n") %}<p>{{ para | trim | safe }}</p>{% endfor %}
+          {{ intro_content | md | safe }}
         </div>
       </div>
       {% if intro_image %}

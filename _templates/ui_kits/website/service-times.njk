@@ -52,7 +52,7 @@ callout:
   @media (max-width: 768px) {
     /* Intro section: stack aside below body text */
     .st-intro { padding: 40px var(--gutter) 32px; }
-    .st-intro .inner { grid-template-columns: 1fr; gap: 32px; }
+    .st-intro .inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .st-intro [data-prop="intro_content"] > p:first-child { font-size: 20px; margin-bottom: 18px; }
     .st-intro p { font-size: 15px; }
 
@@ -64,7 +64,7 @@ callout:
 
     /* Service rows: stack into 2 rows — day+time+name on top, description below */
     .em-row {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 6px;
       padding: 20px 0;
     }
@@ -101,7 +101,7 @@ callout:
     <div class="inner">
       <div>
         <div data-editable="text" data-prop="intro_content" data-type="html">
-          {% for para in intro_content.split("\n\n") %}<p>{{ para | trim | safe }}</p>{% endfor %}
+          {{ intro_content | md | safe }}
         </div>
       </div>
       <aside class="em-aside">

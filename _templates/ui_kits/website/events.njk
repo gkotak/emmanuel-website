@@ -43,14 +43,14 @@ permalink: /events.html
 
   @media (max-width: 768px) {
     /* Featured event: stack poster above body */
-    .ev-feature { grid-template-columns: 1fr; margin-bottom: 36px; }
+    .ev-feature { grid-template-columns: minmax(0, 1fr); margin-bottom: 36px; }
     .ev-feature .poster { padding: 28px; }
     .ev-feature .poster img { max-width: 260px; }
     .ev-feature .body { padding: 28px 24px 32px; }
     .ev-feature h2 { font-size: 30px; }
 
     /* Event cards: single column */
-    .ev-grid { grid-template-columns: 1fr; gap: 24px; }
+    .ev-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .ev-card h3 { font-size: 22px; }
     .ev-card .meta { padding: 22px 22px 26px; }
 
