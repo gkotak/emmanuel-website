@@ -305,9 +305,11 @@ module.exports = function (eleventyConfig) {
       // Services with no day recorded sort last rather than ahead of Sunday.
       return idx.length ? Math.min(...idx) : WEEK.length
     }
+    // parseTime understands "18:30" and a hand-typed "6:30 pm" alike; reading
+    // only the digits would put a "6:30 pm" service before the 8am one.
     const minutes = (s) => {
-      const m = /^(\d{1,2}):(\d{2})/.exec(s.start_time || '')
-      return m ? Number(m[1]) * 60 + Number(m[2]) : 24 * 60
+      const p = parseTime(s.start_time)
+      return p ? p.h * 60 + Number(p.m) : 24 * 60
     }
     return [...(services || [])].sort(
       (a, b) => dayRank(a) - dayRank(b) || minutes(a) - minutes(b)
