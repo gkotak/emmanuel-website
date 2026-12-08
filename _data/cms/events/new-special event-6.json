@@ -1,0 +1,22 @@
+{
+  "title": "Blue Christmas",
+  "featured": false,
+  "deck": "A service for those who find the season difficult",
+  "date": "2026-12-20T00:00:00Z",
+  "start_time": "6:00 pm",
+  "end_time": "7:00 pm",
+  "display_date": "Sunday 20th December",
+  "where": "St Cuthbert's",
+  "body": "<p>This service of Holy Communion with music, prayers and silence offers a space for those who find the Christmas season a difficult time due to loss, illness, anxiety, loneliness or any other of life's struggles. All are welcome. </p>",
+  "posters": [
+    {
+      "url": "/assets/uploads/parents-kids-advent-group-2.jpg",
+      "alt": ""
+    },
+    {
+      "url": "/assets/uploads/blue-christmas-poster.jpg",
+      "alt": ""
+    }
+  ],
+  "_id": "4smu7Ks5k1PWjXUh5CnlVF"
+}
