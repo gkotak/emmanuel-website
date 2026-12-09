@@ -1,0 +1,10 @@
+{
+  "_schema": "default",
+  "title": "Midnight Mass",
+  "schedule": {
+    "_type": "once",
+    "date": "2026-12-24T00:00:00Z"
+  },
+  "start_time": "11:00 pm",
+  "description": ""
+}
