@@ -1,0 +1,11 @@
+{
+  "_schema": "default",
+  "title": "First Eucharist of Christmas at St Cuthbert's",
+  "schedule": {
+    "_type": "once",
+    "date": "2026-12-24T00:00:00Z"
+  },
+  "start_time": "8:00 pm",
+  "end_time": "",
+  "description": ""
+}
