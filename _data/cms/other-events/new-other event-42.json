@@ -1,0 +1,11 @@
+{
+  "_schema": "default",
+  "title": "Festive Eucharist",
+  "schedule": {
+    "_type": "once",
+    "date": "2026-12-25T00:00:00Z"
+  },
+  "start_time": "10:30 am",
+  "end_time": "",
+  "description": ""
+}
